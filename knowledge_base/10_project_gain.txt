@@ -1,0 +1,1 @@
+我的项目收获是：掌握了YOLOv8训练、FastAPI封装、MySQL存储、Streamlit部署的完整流程，具备独立做AI视觉项目的工程能力。

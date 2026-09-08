@@ -1,0 +1,1 @@
+熟悉Python编程语言，掌握YOLOv8目标检测，会使用OpenCV处理图像，能用FastAPI构建后端接口，使用MySQL做数据存储，通过Streamlit做可视化，使用Git进行版本管理。
