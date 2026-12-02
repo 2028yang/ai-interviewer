@@ -99,9 +99,6 @@ def ask_llm(query, context):
         )
 
         if response.status_code == 200:
-            # 用最保险的方式取值：直接打印整个response，看结构
-            print("DEBUG - 完整响应：", response)
-
             # 方法1：常规取值
             try:
                 answer = response.output.text

@@ -24,9 +24,12 @@ async def ask_api(req: AskRequest):
     # 1、拿到前端传入的问题
     user_question = req.question
     # 2、向量库检索获取上下文，top_n固定为3
-    context_data = search_vector_db(user_question, top_n=3)
+    # 注意：search_vector_db 返回的是 (documents, distances) 两个值，必须解包，
+    # 否则整个元组会被塞进 prompt，模型看到的是 "(['文本1',...],[0.31,...])" 这种 repr
+    docs, _dists = search_vector_db(user_question, top_n=3)
+    context = "\n\n".join(docs)
     # 3、将问题+检索上下文传入大模型
-    llm_answer = ask_llm(user_question, context_data)
+    llm_answer = ask_llm(user_question, context)
     # 4、返回指定格式JSON
     save_qa(user_question, llm_answer)
     return {"answer": llm_answer}
